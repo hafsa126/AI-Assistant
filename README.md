@@ -1,7 +1,7 @@
 # AI Assistant
 
 #### Video Demo
-[INSERT YOUR YOUTUBE VIDEO URL]
+https://youtu.be/GAqKisSWyM0
 
 #### Project Description
 
