@@ -129,5 +129,5 @@ With more development time, I would integrate an actual AI model through an API,
 
 - **Project Title:** AI Assistant
 - **Project Type:** Full-Stack Web Application Prototype
-- **Developer:** [Your Name]
+- **Developer:** Hafsah haq
 - **Status:** Development
