@@ -1,0 +1,1578 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="description"
+        content="AI Assistant — a personal workspace to manage projects, explore tools and organize your career."
+    >
+
+    <title>AI Assistant | Your Workspace</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- ======================================================
+         SIDEBAR
+    ======================================================= -->
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">✳</div>
+            <span>AI Assistant</span>
+        </div>
+
+        <nav class="navigation" aria-label="Main navigation">
+
+            <div class="nav-section">
+
+                <p class="nav-heading">MAIN</p>
+
+                <button
+                    type="button"
+                    class="nav-item active"
+                    data-page="dashboard"
+                >
+                    <span class="nav-icon">⌂</span>
+                    <span>Dashboard</span>
+                </button>
+
+            </div>
+
+
+            <div class="nav-section">
+
+                <p class="nav-heading">WORKSPACE</p>
+
+                <button
+                    type="button"
+                    class="nav-item"
+                    data-page="projects"
+                >
+                    <span class="nav-icon">▣</span>
+                    <span>My Projects</span>
+                </button>
+
+                <button
+                    type="button"
+                    class="nav-item"
+                    data-page="saved"
+                >
+                    <span class="nav-icon">☆</span>
+                    <span>Saved Items</span>
+                </button>
+
+                <button
+                    type="button"
+                    class="nav-item"
+                    data-page="history"
+                >
+                    <span class="nav-icon">↶</span>
+                    <span>History</span>
+                </button>
+
+            </div>
+
+
+            <div class="nav-section">
+
+                <p class="nav-heading">TOOLS</p>
+
+                <button
+                    type="button"
+                    class="nav-item"
+                    data-page="project-builder"
+                >
+                    <span class="nav-icon">✧</span>
+                    <span>Project Builder</span>
+                </button>
+
+                <button
+                    type="button"
+                    class="nav-item"
+                    data-page="service-finder"
+                >
+                    <span class="nav-icon">⌕</span>
+                    <span>Service Finder</span>
+                </button>
+
+                <button
+                    type="button"
+                    class="nav-item"
+                    data-page="comparison"
+                >
+                    <span class="nav-icon">⇄</span>
+                    <span>Product Comparison</span>
+                </button>
+
+                <button
+                    type="button"
+                    class="nav-item"
+                    data-page="career-tracker"
+                >
+                    <span class="nav-icon">▤</span>
+                    <span>Career Tracker</span>
+                </button>
+
+                <button
+                    type="button"
+                    class="nav-item"
+                    data-page="ai-chat"
+                >
+                    <span class="nav-icon">◉</span>
+                    <span>AI Chat</span>
+                </button>
+
+            </div>
+
+        </nav>
+
+
+        <!-- SIDEBAR BOTTOM -->
+
+        <div class="sidebar-bottom">
+
+            <button
+                type="button"
+                class="nav-item"
+                data-page="settings"
+            >
+                <span class="nav-icon">⚙</span>
+                <span>Settings</span>
+            </button>
+
+
+            <button
+                type="button"
+                class="user-profile"
+                data-page="account"
+            >
+
+                <div class="avatar" id="accountInitials">U</div>
+
+                <div class="user-details">
+                    <strong id="sidebarUserName">My Account</strong>
+                    <small>Personal workspace</small>
+                </div>
+
+            </button>
+
+        </div>
+
+    </aside>
+
+
+    <!-- ======================================================
+         MAIN CONTENT
+    ======================================================= -->
+
+    <main class="main-content">
+
+
+        <!-- ==================================================
+             TOPBAR
+        =================================================== -->
+
+        <header class="topbar">
+
+            <button
+                type="button"
+                class="menu-button"
+                id="menuButton"
+                aria-label="Open navigation"
+                aria-expanded="false"
+                aria-controls="sidebar"
+            >
+                ☰
+            </button>
+
+
+            <button
+                type="button"
+                class="back-button"
+                id="backButton"
+                aria-label="Back to dashboard"
+                hidden
+            >
+                ←
+            </button>
+
+
+            <div class="topbar-right">
+
+                <button
+                    type="button"
+                    class="icon-button"
+                    id="accountButton"
+                    aria-label="Open account"
+                >
+                    <span id="topbarInitials">U</span>
+                </button>
+
+            </div>
+
+        </header>
+
+
+        
+
+
+<!-- DASHBOARD -->
+
+<section class="dashboard-page" id="welcomeSection">
+
+    <div class="dashboard-header">
+        <h1>Dashboard</h1>
+        <p>Your workspace at a glance.</p>
+    </div>
+
+    <section class="dashboard-overview">
+        <h2>Overview</h2>
+
+        <div class="dashboard-stats">
+            <article class="stat-card">
+                <span class="stat-icon">▣</span>
+                <div class="stat-information">
+                    <span>Projects</span>
+                    <strong id="projectCount">0</strong>
+                </div>
+            </article>
+
+            <article class="stat-card">
+                <span class="stat-icon">☆</span>
+                <div class="stat-information">
+                    <span>Saved Items</span>
+                    <strong id="savedCount">0</strong>
+                </div>
+            </article>
+
+            <article class="stat-card">
+                <span class="stat-icon">▤</span>
+                <div class="stat-information">
+                    <span>Applications</span>
+                    <strong id="jobCount">0</strong>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <section class="dashboard-section">
+        <div class="section-heading">
+            <div>
+                <h2>Quick Access</h2>
+                <p>Choose a tool to continue your work.</p>
+            </div>
+        </div>
+
+        <div class="quick-actions">
+            <button type="button" class="quick-action-card" data-page="project-builder">
+                <span class="quick-action-icon">✧</span>
+                <span class="quick-action-content">
+                    <strong>Project Builder</strong>
+                    <small>Build structured project plans.</small>
+                </span>
+                <span class="quick-action-arrow">↗</span>
+            </button>
+
+            <button type="button" class="quick-action-card" data-page="career-tracker">
+                <span class="quick-action-icon">▤</span>
+                <span class="quick-action-content">
+                    <strong>Career Tracker</strong>
+                    <small>Manage job applications.</small>
+                </span>
+                <span class="quick-action-arrow">↗</span>
+            </button>
+
+            <button type="button" class="quick-action-card" data-page="service-finder">
+                <span class="quick-action-icon">⌕</span>
+                <span class="quick-action-content">
+                    <strong>Service Finder</strong>
+                    <small>Explore technology solutions.</small>
+                </span>
+                <span class="quick-action-arrow">↗</span>
+            </button>
+
+            <button type="button" class="quick-action-card" data-page="ai-chat">
+                <span class="quick-action-icon">◉</span>
+                <span class="quick-action-content">
+                    <strong>Assistant Chat</strong>
+                    <small>Open your chat workspace.</small>
+                </span>
+                <span class="quick-action-arrow">↗</span>
+            </button>
+        </div>
+    </section>
+
+    <section class="dashboard-section activity-section">
+        <div class="section-heading">
+            <div>
+                <h2>Recent Activity</h2>
+                <p>Your latest workspace updates.</p>
+            </div>
+
+            <button type="button" class="text-button" data-page="history">
+                View History →
+            </button>
+        </div>
+
+        <div class="activity-preview" id="activityPreview">
+            <p>Your recent activity will appear here.</p>
+        </div>
+    </section>
+
+</section>
+
+
+        <!-- ==================================================
+             MY PROJECTS
+        =================================================== -->
+
+        <section
+            class="tool-page"
+            id="projectsPage"
+            hidden
+        >
+
+            <div class="page-heading">
+
+                <span class="eyebrow">YOUR WORKSPACE</span>
+
+                <h1>My Projects</h1>
+
+                <p>
+                    Create, organize and manage your projects
+                    in one place.
+                </p>
+
+            </div>
+
+
+            <!-- PROJECT FORM -->
+
+            <div class="builder-card">
+
+                <div class="section-heading">
+
+                    <h2 id="projectFormHeading">
+                        Create a Project
+                    </h2>
+
+                </div>
+
+
+                <form id="projectForm">
+
+                    <label for="projectTitle">
+                        Project Title
+                    </label>
+
+                    <input
+                        type="text"
+                        id="projectTitle"
+                        name="title"
+                        maxlength="150"
+                        placeholder="Enter your project title"
+                        required
+                    >
+
+
+                    <label for="projectDescription">
+                        Project Description
+                    </label>
+
+                    <textarea
+                        id="projectDescription"
+                        name="description"
+                        rows="4"
+                        maxlength="5000"
+                        placeholder="Describe your project..."
+                        required
+                    ></textarea>
+
+
+                    <label for="projectCategory">
+                        Project Category
+                    </label>
+
+                    <select
+                        id="projectCategory"
+                        name="category"
+                        required
+                    >
+                        <option value="">Select a category</option>
+                        <option value="Web Application">
+                            Web Application
+                        </option>
+                        <option value="Mobile Application">
+                            Mobile Application
+                        </option>
+                        <option value="AI / Machine Learning">
+                            AI / Machine Learning
+                        </option>
+                        <option value="Data Science">
+                            Data Science
+                        </option>
+                        <option value="Business Tool">
+                            Business Tool
+                        </option>
+                        <option value="Other">
+                            Other
+                        </option>
+                    </select>
+
+
+                    <label for="projectStatus">
+                        Project Status
+                    </label>
+
+                    <select
+                        id="projectStatus"
+                        name="status"
+                        required
+                    >
+                        <option value="Planning">Planning</option>
+                        <option value="In Progress">In Progress</option>
+                        <option value="Completed">Completed</option>
+                        <option value="On Hold">On Hold</option>
+                    </select>
+
+
+                    <div class="form-actions">
+
+                        <button
+                            type="submit"
+                            class="primary-button"
+                            id="saveProjectButton"
+                        >
+                            Save Project
+                        </button>
+
+                        <button
+                            type="button"
+                            class="secondary-button"
+                            data-action="cancel-project-edit"
+                        >
+                            Cancel
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+
+            <!-- PROJECT LIST -->
+
+            <div class="content-section">
+
+                <div class="section-heading">
+                    <h2>All Projects</h2>
+                </div>
+
+                <div
+                    class="projects-list"
+                    id="projectsList"
+                >
+                    <p>Loading projects...</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==================================================
+             SAVED ITEMS
+        =================================================== -->
+
+        <section
+            class="tool-page"
+            id="savedPage"
+            hidden
+        >
+
+            <div class="page-heading">
+
+                <span class="eyebrow">YOUR WORKSPACE</span>
+
+                <h1>Saved Items</h1>
+
+                <p>
+                    Keep useful resources, notes and references
+                    organized for later.
+                </p>
+
+            </div>
+
+
+            <!-- SAVE ITEM FORM -->
+
+            <div class="builder-card">
+
+                <h2>Save a New Item</h2>
+
+                <form id="savedItemForm">
+
+                    <label for="savedItemTitle">
+                        Title
+                    </label>
+
+                    <input
+                        type="text"
+                        id="savedItemTitle"
+                        name="title"
+                        maxlength="200"
+                        placeholder="Enter a title"
+                        required
+                    >
+
+
+                    <label for="savedItemDescription">
+                        Description or Notes
+                    </label>
+
+                    <textarea
+                        id="savedItemDescription"
+                        name="description"
+                        rows="3"
+                        placeholder="Add useful information..."
+                    ></textarea>
+
+
+                    <label for="savedItemType">
+                        Item Type
+                    </label>
+
+                    <select
+                        id="savedItemType"
+                        name="item_type"
+                    >
+                        <option value="General">General</option>
+                        <option value="Learning Resource">Learning Resource</option>
+                        <option value="Project Idea">Project Idea</option>
+                        <option value="Reference">Reference</option>
+                        <option value="Other">Other</option>
+                    </select>
+
+
+                    <label for="savedItemUrl">
+                        Source URL (Optional)
+                    </label>
+
+                    <input
+                        type="url"
+                        id="savedItemUrl"
+                        name="source_url"
+                        placeholder="https://example.com"
+                    >
+
+
+                    <button
+                        type="submit"
+                        class="primary-button"
+                        id="saveItemButton"
+                    >
+                        Save Item
+                    </button>
+
+                </form>
+
+            </div>
+
+
+            <!-- SAVED ITEMS LIST -->
+
+            <div class="content-section">
+
+                <h2>My Saved Items</h2>
+
+                <div
+                    class="saved-items-list"
+                    id="savedItemsList"
+                >
+                    <p>Loading saved items...</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==================================================
+             HISTORY
+        =================================================== -->
+
+        <section
+            class="tool-page"
+            id="historyPage"
+            hidden
+        >
+
+            <div class="page-heading">
+
+                <span class="eyebrow">WORKSPACE RECORDS</span>
+
+                <h1>History</h1>
+
+                <p>
+                    Review your activities across the workspace
+                    and tools.
+                </p>
+
+            </div>
+
+
+            <div class="builder-card">
+
+                <div class="section-heading">
+                    <h2>Activity Timeline</h2>
+                </div>
+
+                <div
+                    class="history-list"
+                    id="historyList"
+                >
+                    <p>Loading history...</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==================================================
+             PROJECT BUILDER
+        =================================================== -->
+
+        <section
+            class="tool-page"
+            id="projectBuilderPage"
+            hidden
+        >
+
+            <div class="page-heading">
+
+                <span class="eyebrow">PROJECT DEVELOPMENT TOOL</span>
+
+                <h1>Project Builder</h1>
+
+                <p>
+                    Turn your idea into a structured project
+                    that you can manage in your workspace.
+                </p>
+
+            </div>
+
+
+            <div class="builder-card">
+
+                <form id="projectBuilderForm">
+
+                    <label for="projectIdea">
+                        What do you want to build?
+                    </label>
+
+                    <textarea
+                        id="projectIdea"
+                        name="idea"
+                        rows="5"
+                        maxlength="1000"
+                        placeholder="Example: I want to build an expense tracker for students..."
+                        required
+                    ></textarea>
+
+
+                    <label for="projectType">
+                        Project Type
+                    </label>
+
+                    <select
+                        id="projectType"
+                        name="project_type"
+                        required
+                    >
+                        <option value="Web Application">
+                            Web Application
+                        </option>
+
+                        <option value="Mobile Application">
+                            Mobile Application
+                        </option>
+
+                        <option value="AI / Machine Learning">
+                            AI / Machine Learning
+                        </option>
+
+                        <option value="Data Science">
+                            Data Science
+                        </option>
+
+                        <option value="Business Tool">
+                            Business Tool
+                        </option>
+                    </select>
+
+
+                    <button
+                        type="submit"
+                        class="primary-button"
+                        id="generateProject"
+                    >
+                        Create Project
+                    </button>
+
+                </form>
+
+
+                <div
+                    class="project-result"
+                    id="projectResult"
+                    hidden
+                ></div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==================================================
+             SERVICE FINDER
+        =================================================== -->
+
+        <section
+            class="tool-page"
+            id="serviceFinderPage"
+            hidden
+        >
+
+            <div class="page-heading">
+
+                <span class="eyebrow">BUSINESS SOLUTION TOOL</span>
+
+                <h1>Service Finder</h1>
+
+                <p>
+                    Explore technology solutions based on
+                    your requirements and budget.
+                </p>
+
+            </div>
+
+
+            <div class="builder-card">
+
+                <h2>Find Your Solution</h2>
+
+                <form id="serviceFinderForm">
+
+                    <label for="businessProblem">
+                        What do you need help with?
+                    </label>
+
+                    <select
+                        id="businessProblem"
+                        name="problem"
+                        required
+                    >
+                        <option value="">
+                            Select a business need
+                        </option>
+
+                        <option value="website">
+                            Building a Website
+                        </option>
+
+                        <option value="automation">
+                            Automating Repetitive Tasks
+                        </option>
+
+                        <option value="data">
+                            Managing and Analyzing Data
+                        </option>
+
+                        <option value="mobile">
+                            Building a Mobile Application
+                        </option>
+
+                        <option value="cloud">
+                            Cloud Storage and Infrastructure
+                        </option>
+                    </select>
+
+
+                    <label for="businessBudget">
+                        What is your budget?
+                    </label>
+
+                    <select
+                        id="businessBudget"
+                        name="budget"
+                        required
+                    >
+                        <option value="">
+                            Select your budget
+                        </option>
+
+                        <option value="low">
+                            Below ₹10,000
+                        </option>
+
+                        <option value="medium">
+                            ₹10,000–₹50,000
+                        </option>
+
+                        <option value="high">
+                            Above ₹50,000
+                        </option>
+                    </select>
+
+
+                    <button
+                        type="submit"
+                        class="primary-button"
+                        id="findServiceButton"
+                    >
+                        Find Suitable Solutions
+                    </button>
+
+                </form>
+
+            </div>
+
+
+            <div
+                class="builder-card service-result"
+                id="serviceResult"
+                hidden
+            ></div>
+
+        </section>
+
+
+        <!-- ==================================================
+             PRODUCT COMPARISON
+        =================================================== -->
+
+        <section
+            class="tool-page"
+            id="comparisonPage"
+            hidden
+        >
+
+            <div class="page-heading">
+
+                <span class="eyebrow">DECISION SUPPORT TOOL</span>
+
+                <h1>Product Comparison</h1>
+
+                <p>
+                    Compare product information side by side
+                    to make more informed decisions.
+                </p>
+
+            </div>
+
+
+            <form
+                id="comparisonForm"
+                class="builder-card"
+            >
+
+                <div class="comparison-grid">
+
+
+                    <!-- PRODUCT A -->
+
+                    <div class="comparison-product">
+
+                        <h2>Product A</h2>
+
+                        <label for="productAName">
+                            Product Name
+                        </label>
+
+                        <input
+                            type="text"
+                            id="productAName"
+                            placeholder="First product"
+                            required
+                        >
+
+
+                        <label for="productAPrice">
+                            Price (₹)
+                        </label>
+
+                        <input
+                            type="number"
+                            id="productAPrice"
+                            min="0"
+                            step="0.01"
+                            placeholder="Enter price"
+                            required
+                        >
+
+
+                        <label for="productARating">
+                            Rating (0–5)
+                        </label>
+
+                        <input
+                            type="number"
+                            id="productARating"
+                            min="0"
+                            max="5"
+                            step="0.1"
+                            placeholder="Enter rating"
+                            required
+                        >
+
+
+                        <label for="productAFeatures">
+                            Features
+                        </label>
+
+                        <textarea
+                            id="productAFeatures"
+                            rows="4"
+                            placeholder="Enter product features..."
+                        ></textarea>
+
+                    </div>
+
+
+                    <!-- PRODUCT B -->
+
+                    <div class="comparison-product">
+
+                        <h2>Product B</h2>
+
+                        <label for="productBName">
+                            Product Name
+                        </label>
+
+                        <input
+                            type="text"
+                            id="productBName"
+                            placeholder="Second product"
+                            required
+                        >
+
+
+                        <label for="productBPrice">
+                            Price (₹)
+                        </label>
+
+                        <input
+                            type="number"
+                            id="productBPrice"
+                            min="0"
+                            step="0.01"
+                            placeholder="Enter price"
+                            required
+                        >
+
+
+                        <label for="productBRating">
+                            Rating (0–5)
+                        </label>
+
+                        <input
+                            type="number"
+                            id="productBRating"
+                            min="0"
+                            max="5"
+                            step="0.1"
+                            placeholder="Enter rating"
+                            required
+                        >
+
+
+                        <label for="productBFeatures">
+                            Features
+                        </label>
+
+                        <textarea
+                            id="productBFeatures"
+                            rows="4"
+                            placeholder="Enter product features..."
+                        ></textarea>
+
+                    </div>
+
+                </div>
+
+
+                <button
+                    type="submit"
+                    class="primary-button"
+                >
+                    Compare Products
+                </button>
+
+            </form>
+
+
+            <div
+                class="builder-card comparison-result"
+                id="comparisonResult"
+                hidden
+            ></div>
+
+        </section>
+
+
+        <!-- ==================================================
+             CAREER TRACKER
+        =================================================== -->
+
+        <section
+            class="tool-page"
+            id="careerTrackerPage"
+            hidden
+        >
+
+            <div class="page-heading">
+
+                <span class="eyebrow">CAREER WORKSPACE</span>
+
+                <h1>Career Tracker</h1>
+
+                <p>
+                    Organize job opportunities and monitor
+                    the progress of your applications.
+                </p>
+
+            </div>
+
+
+            <!-- ADD / EDIT APPLICATION -->
+
+            <div class="builder-card">
+
+                <h2>Manage an Opportunity</h2>
+
+                <form id="jobForm">
+
+                    <label for="jobTitle">
+                        Job Title
+                    </label>
+
+                    <input
+                        type="text"
+                        id="jobTitle"
+                        name="job_title"
+                        maxlength="150"
+                        placeholder="Python Developer Intern"
+                        required
+                    >
+
+
+                    <label for="companyName">
+                        Company
+                    </label>
+
+                    <input
+                        type="text"
+                        id="companyName"
+                        name="company"
+                        maxlength="150"
+                        placeholder="Company name"
+                        required
+                    >
+
+
+                    <label for="jobStatus">
+                        Application Status
+                    </label>
+
+                    <select
+                        id="jobStatus"
+                        name="status"
+                        required
+                    >
+                        <option value="Saved">Saved</option>
+                        <option value="Applied">Applied</option>
+                        <option value="Interview">Interview</option>
+                        <option value="Selected">Selected</option>
+                        <option value="Rejected">Rejected</option>
+                    </select>
+
+
+                    <div class="form-actions">
+
+                        <button
+                            type="submit"
+                            class="primary-button"
+                            id="addJobButton"
+                        >
+                            Add Opportunity
+                        </button>
+
+                        <button
+                            type="button"
+                            class="secondary-button"
+                            data-action="cancel-job-edit"
+                        >
+                            Cancel
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+
+            <!-- APPLICATION LIST -->
+
+            <div class="content-section">
+
+                <div class="section-heading">
+                    <h2>My Applications</h2>
+                </div>
+
+                <div
+                    class="job-list"
+                    id="jobList"
+                >
+                    <p>Loading applications...</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==================================================
+             AI CHAT
+        =================================================== -->
+
+        <section
+            class="tool-page"
+            id="aiChatPage"
+            hidden
+        >
+
+            <div class="page-heading">
+
+                <span class="eyebrow">ASSISTANT WORKSPACE</span>
+
+                <h1>AI Chat</h1>
+
+                <p>
+                    Ask questions, explore ideas and get assistance
+                    with your work.
+                </p>
+
+            </div>
+
+
+            <div class="chat-workspace">
+
+
+                <!-- CHAT MESSAGES -->
+
+                <div
+                    class="chat-messages"
+                    id="chatMessages"
+                    aria-live="polite"
+                    aria-label="Chat conversation"
+                >
+
+                    <div class="chat-welcome">
+
+                        <div class="chat-welcome-icon">✳</div>
+
+                        <h2>How can I help you?</h2>
+
+                        <p>
+                            Start a conversation by entering
+                            your message below.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- CHAT INPUT -->
+
+                <section class="chat-section">
+
+                    <form
+                        class="chat-box"
+                        id="chatForm"
+                    >
+
+                        <textarea
+                            id="chatInput"
+                            name="message"
+                            placeholder="Ask a question or describe what you want to build..."
+                            rows="1"
+                            aria-label="Your message"
+                        ></textarea>
+
+
+                        <div class="chat-controls">
+
+
+                            <!-- FILE ATTACHMENT -->
+
+                            <div class="attachment-area">
+
+                                <input
+                                    type="file"
+                                    id="fileInput"
+                                    name="file"
+                                    accept=".pdf,.png,.jpg,.jpeg"
+                                    hidden
+                                >
+
+                                <button
+                                    type="button"
+                                    class="attach-button"
+                                    id="attachButton"
+                                    aria-label="Attach a file"
+                                >
+                                    +
+                                </button>
+
+                                <span id="fileName">
+                                    Attach a file
+                                </span>
+
+                            </div>
+
+
+                            <!-- SEND -->
+
+                            <button
+                                type="submit"
+                                class="send-button"
+                                aria-label="Send message"
+                            >
+                                ↑
+                            </button>
+
+                        </div>
+
+                    </form>
+
+
+                    <p class="chat-disclaimer">
+                        AI-generated responses may contain errors.
+                        Verify important information.
+                    </p>
+
+                </section>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==================================================
+             SETTINGS
+        =================================================== -->
+
+        <section
+            class="tool-page"
+            id="settingsPage"
+            hidden
+        >
+
+            <div class="page-heading">
+
+                <span class="eyebrow">PREFERENCES</span>
+
+                <h1>Settings</h1>
+
+                <p>
+                    Customize the appearance and behaviour
+                    of your workspace.
+                </p>
+
+            </div>
+
+
+            <div class="builder-card">
+
+                <h2>Workspace Preferences</h2>
+
+                <form id="settingsForm">
+
+
+                    <div class="setting-item">
+
+                        <div>
+                            <label for="themeSetting">
+                                Appearance
+                            </label>
+
+                            <p>
+                                Choose your preferred interface theme.
+                            </p>
+                        </div>
+
+                        <select id="themeSetting">
+
+                            <option value="light">
+                                Light
+                            </option>
+
+                            <option value="dark">
+                                Dark
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="setting-item">
+
+                        <div>
+                            <label for="compactModeSetting">
+                                Compact Mode
+                            </label>
+
+                            <p>
+                                Use a more compact workspace layout.
+                            </p>
+                        </div>
+
+                        <input
+                            type="checkbox"
+                            id="compactModeSetting"
+                        >
+
+                    </div>
+
+
+                    <div class="setting-item">
+
+                        <div>
+                            <label for="notificationsSetting">
+                                Notifications
+                            </label>
+
+                            <p>
+                                Enable workspace notifications.
+                            </p>
+                        </div>
+
+                        <input
+                            type="checkbox"
+                            id="notificationsSetting"
+                            checked
+                        >
+
+                    </div>
+
+
+                    <button
+                        type="submit"
+                        class="primary-button"
+                    >
+                        Save Settings
+                    </button>
+
+                </form>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==================================================
+             ACCOUNT
+        =================================================== -->
+
+        <section
+            class="tool-page"
+            id="accountPage"
+            hidden
+        >
+
+            <div class="page-heading">
+
+                <span class="eyebrow">PERSONAL WORKSPACE</span>
+
+                <h1>My Account</h1>
+
+                <p>
+                    Manage your local profile information.
+                </p>
+
+            </div>
+
+
+            <div class="builder-card">
+
+                <div class="account-overview">
+
+                    <div
+                        class="account-avatar"
+                        id="accountDisplayAvatar"
+                    >
+                        <span id="accountPageInitials">U</span>
+                    </div>
+
+                    <div>
+                        <h2 id="accountDisplayName">
+                            Workspace User
+                        </h2>
+
+                        <p id="accountDisplayEmail">
+                            No email provided
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <form id="accountForm">
+
+                    <label for="accountName">
+                        Your Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="accountName"
+                        maxlength="100"
+                        placeholder="Enter your name"
+                        required
+                    >
+
+
+                    <label for="accountEmail">
+                        Email Address
+                    </label>
+
+                    <input
+                        type="email"
+                        id="accountEmail"
+                        maxlength="150"
+                        placeholder="Enter your email"
+                    >
+
+
+                    <button
+                        type="submit"
+                        class="primary-button"
+                    >
+                        Update Profile
+                    </button>
+
+                </form>
+
+
+                <p class="account-disclaimer">
+                    Profile information is currently stored
+                    in this browser and is not connected to
+                    an authentication system.
+                </p>
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+</div>
+
+
+<!-- ==========================================================
+     NOTIFICATIONS
+=========================================================== -->
+
+<div
+    class="notification-container"
+    id="notificationContainer"
+    aria-live="polite"
+    aria-atomic="true"
+></div>
+
+
+<!-- ==========================================================
+     WELCOME MODAL
+=========================================================== -->
+
+<div
+    class="modal-overlay"
+    id="welcomeModal"
+    hidden
+>
+
+    <div
+        class="welcome-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="welcomeModalTitle"
+    >
+
+        <button
+            type="button"
+            class="modal-close"
+            id="closeModal"
+            aria-label="Close welcome popup"
+        >
+            ×
+        </button>
+
+
+        <div class="modal-symbol">✳</div>
+
+        <p class="welcome-label">
+            WELCOME ABOARD
+        </p>
+
+        <h2 id="welcomeModalTitle">
+            Welcome to AI Assistant
+        </h2>
+
+        <p>
+            Your ideas deserve the right tools.
+            Let's turn them into action.
+        </p>
+
+        <button
+            type="button"
+            class="get-started-button"
+            id="getStarted"
+        >
+            Get Started →
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- ==========================================================
+     JAVASCRIPT
+=========================================================== -->
+
+<script
+    src="{{ url_for('static', filename='script.js') }}"
+    defer
+></script>
+
+</body>
+</html>
